@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Оплата сесії — Ірина Ердик</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fbf7f3;color:#2d231f;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+  a{color:#a24d2e}
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
+  header{display:flex;align-items:center;gap:10px;height:72px;font-weight:700;font-size:20px}
+  header a{color:#2d231f;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .card{background:#fff;border-radius:28px;padding:28px 24px;box-shadow:0 10px 30px rgba(45,35,31,.06)}
+  .label{margin:0 0 6px;font-size:15px;font-weight:600;color:#a24d2e}
+  h1{font-family:Lora,Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 6px}
+  .when{margin:0;color:#5f4f48}
+  .amount{font-family:Lora,Georgia,serif;font-size:44px;font-weight:600;margin:18px 0 4px}
+  .deadline{margin:0;background:#f9ebe1;border-radius:14px;padding:10px 14px;font-size:15px;color:#4a3b34}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:999px;background:#a24d2e;color:#fff;text-decoration:none;font-weight:700;font-size:18px;margin-top:22px;border:0;cursor:pointer}
+  .btn:hover{filter:brightness(.95)}
+  .btn2{background:#f9ebe1;color:#8a4a30;min-height:48px;font-size:16px;font-weight:600;margin-top:12px}
+  .hint{font-size:14px;color:#5f4f48;text-align:center;margin:10px 0 0}
+  .qr{display:flex;gap:20px;align-items:center;margin-top:26px;padding-top:24px;border-top:1px solid #efe4da;flex-wrap:wrap}
+  #qrbox{width:168px;height:168px;flex:0 0 168px;background:#fff;padding:8px;border-radius:14px;border:1px solid #efe4da}
+  #qrbox svg{width:100%;height:100%;display:block}
+  .qr p{margin:0;flex:1 1 200px;font-size:15px;color:#5f4f48}
+  h2{font-family:Lora,Georgia,serif;font-weight:500;font-size:22px;margin:28px 0 12px}
+  .req{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;gap:12px;background:#f8f3ee;border-radius:14px;padding:10px 12px 10px 14px}
+  .row div{flex:1;min-width:0}
+  .row small{display:block;font-size:13px;color:#5f4f48}
+  .row span{display:block;font-weight:600;overflow-wrap:anywhere}
+  .copy{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #e2c9b9;background:#fff;color:#8a4a30;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+  .copy.ok{background:#a24d2e;color:#fff;border-color:#a24d2e}
+  .note{margin:20px 0 0;font-size:15px;color:#4a3b34;background:#f9ebe1;border-radius:14px;padding:12px 14px}
+  .after{margin-top:24px;text-align:center;font-size:15px;color:#5f4f48}
+  .hidden{display:none!important}
+  a:focus-visible,button:focus-visible{outline:3px solid #a24d2e;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="#a24d2e" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="15" cy="15" r="5" fill="#e9b8a0"/></svg>
+      Ірина Ердик
+    </a>
+  </header>
+
+  <main class="card">
+    <p class="label">Оплата сесії</p>
+    <h1 id="svc">Консультація</h1>
+    <p class="when" id="when"></p>
+    <p class="amount" id="amount"></p>
+    <p class="deadline hidden" id="deadline"></p>
+
+    <a class="btn" id="bankBtn" href="#">Оплатити в застосунку банку</a>
+    <p class="hint">Відкриється ваш банк (Приват24, monobank та інші) з уже заповненим платежем — залишиться лише підтвердити.</p>
+
+    <div class="qr" id="qrWrap">
+      <div id="qrbox" role="img" aria-label="QR-код для оплати"></div>
+      <p>Платите з іншого пристрою? Відскануйте QR-код камерою телефона або в застосунку банку.</p>
+    </div>
+
+    <h2>Реквізити</h2>
+    <div class="req" id="req"></div>
+
+    <p class="note" id="note"></p>
+
+    <a class="btn btn2" id="backBtn" href="#">Повернутися в бот</a>
+    <p class="after" id="after"></p>
+  </main>
+</div>
+
+<script src="js/qrcode.js"></script>
+<script>
+  // ====== РЕКВІЗИТИ (заповнити так само, як у Config.gs бота) ======
+  var PAY = {
+    recipient: 'ФОП Ердик Ірина Володимирівна',
+    iban: 'UA000000000000000000000000000',
+    taxId: '0000000000',
+    purpose: 'Оплата за консультаційні послуги, запис {id}',
+    bot: 'BOT_USERNAME',
+    autoCheck: true   // true, якщо в боті підключено автоперевірку оплат (PRIVAT_TOKEN)
+  };
+  var SERVICES = { ind: 'Індивідуальна терапія', couple: 'Парна терапія', sup: 'Індивідуальна супервізія' };
+  // ================================================================
+
+  var WD = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
+  var MON = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+  var q = new URLSearchParams(location.search);
+  var id = /^B[0-9A-Z]{7}$/.test(q.get('id') || '') ? q.get('id') : '';
+  var amount = /^\d{2,6}(\.\d{1,2})?$/.test(q.get('a') || '') ? q.get('a') : '';
+  var svc = SERVICES[q.get('s')] || 'Консультація';
+
+  // Дата з ключа yyyyMMddHHmm — показуємо як є (час Києва), без перерахунку часових поясів
+  function fmtKey(k) {
+    if (!/^\d{12}$/.test(k || '')) return '';
+    var y = +k.slice(0, 4), m = +k.slice(4, 6), d = +k.slice(6, 8);
+    var wd = WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return wd + ', ' + d + ' ' + MON[m - 1] + ', ' + k.slice(8, 10) + ':' + k.slice(10, 12);
+  }
+  var purpose = id ? PAY.purpose.replace('{id}', id) : PAY.purpose.replace(/,?\s*запис \{id\}/, '');
+
+  document.getElementById('svc').textContent = svc;
+  var when = fmtKey(q.get('t'));
+  document.getElementById('when').textContent = when ? when.charAt(0).toUpperCase() + when.slice(1) : '';
+  document.getElementById('amount').textContent = amount ? Number(amount).toLocaleString('uk-UA') + ' грн' : '';
+  var dl = fmtKey(q.get('d'));
+  if (dl) {
+    var el = document.getElementById('deadline');
+    el.textContent = 'Оплатіть до: ' + dl + ' (за київським часом). Якщо оплата не надійде вчасно, час звільниться.';
+    el.classList.remove('hidden');
+  }
+
+  // ---- Платіжний QR-код НБУ, формат 002, кодування windows-1251 ----
+  function cp1251(str) {
+    var map = { 'Ё': 0xA8, 'ё': 0xB8, 'Є': 0xAA, 'є': 0xBA, 'І': 0xB2, 'і': 0xB3, 'Ї': 0xAF, 'ї': 0xBF, 'Ґ': 0xA5, 'ґ': 0xB4,
+                '«': 0xAB, '»': 0xBB, '№': 0xB9, '—': 0x97, '–': 0x96, '’': 0x92, 'ʼ': 0x27, '“': 0x93, '”': 0x94 };
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i], c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c >= 0x410 && c <= 0x44F) out.push(c - 0x350);
+      else if (map[ch] != null) out.push(map[ch]);
+      else out.push(0x3F); // «?» для символів поза кодуванням
+    }
+    return out;
+  }
+  function b64url(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  var lines = ['BCD', '002', '2', 'UCT', '', PAY.recipient, PAY.iban.replace(/\s/g, ''),
+               amount ? 'UAH' + amount : '', PAY.taxId, '', '', purpose, ''];
+  var nbuLink = 'https://bank.gov.ua/qr/' + b64url(cp1251(lines.join('\r\n')));
+  document.getElementById('bankBtn').href = nbuLink;
+
+  try {
+    var qr = qrcode(0, 'M');
+    qr.addData(nbuLink);
+    qr.make();
+    document.getElementById('qrbox').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch (e) {
+    document.getElementById('qrWrap').classList.add('hidden');
+  }
+
+  // ---- Реквізити з кнопками «Скопіювати» ----
+  var req = [['Отримувач', PAY.recipient], ['IBAN', PAY.iban], ['ІПН / ЄДРПОУ', PAY.taxId], ['Призначення платежу', purpose]];
+  if (amount) req.push(['Сума', amount + ' грн']);
+  var box = document.getElementById('req');
+  req.forEach(function (r) {
+    var row = document.createElement('div'); row.className = 'row';
+    var t = document.createElement('div');
+    var sm = document.createElement('small'); sm.textContent = r[0];
+    var sp = document.createElement('span'); sp.textContent = r[1];
+    t.appendChild(sm); t.appendChild(sp);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Скопіювати';
+    b.setAttribute('aria-label', 'Скопіювати: ' + r[0]);
+    b.addEventListener('click', function () {
+      var val = r[0] === 'Сума' ? amount : r[1];
+      (navigator.clipboard ? navigator.clipboard.writeText(val) : Promise.reject()).catch(function () {
+        var ta = document.createElement('textarea'); ta.value = val; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+      }).finally(function () {
+        b.textContent = 'Скопійовано'; b.classList.add('ok');
+        setTimeout(function () { b.textContent = 'Скопіювати'; b.classList.remove('ok'); }, 1600);
+      });
+    });
+    row.appendChild(t); row.appendChild(b); box.appendChild(row);
+  });
+
+  document.getElementById('note').textContent = id
+    ? 'Будь ласка, не змінюйте призначення платежу: за номером ' + id + ' бот впізнає вашу оплату.'
+    : 'Вкажіть у призначенні платежу номер вашого запису з бота.';
+  document.getElementById('backBtn').href = 'https://t.me/' + PAY.bot;
+  document.getElementById('after').textContent = PAY.autoCheck
+    ? 'Після оплати нічого робити не потрібно: бот сам побачить платіж і надішле підтвердження з посиланням на зустріч.'
+    : 'Після оплати поверніться в бот і натисніть «Я оплатив(ла)».';
+</script>
+</body>
+</html>
