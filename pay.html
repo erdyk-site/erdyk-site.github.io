@@ -6,92 +6,64 @@
 <meta name="robots" content="noindex">
 <title>Оплата сесії — Ірина Ердик</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#fbf7f3;color:#2d231f;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
-  a{color:#a24d2e}
-  .wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
-  header{display:flex;align-items:center;gap:10px;height:72px;font-weight:700;font-size:20px}
-  header a{color:#2d231f;text-decoration:none;display:flex;align-items:center;gap:10px}
-  .card{background:#fff;border-radius:28px;padding:28px 24px;box-shadow:0 10px 30px rgba(45,35,31,.06)}
-  .label{margin:0 0 6px;font-size:15px;font-weight:600;color:#a24d2e}
-  h1{font-family:Lora,Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 6px}
-  .when{margin:0;color:#5f4f48}
-  .amount{font-family:Lora,Georgia,serif;font-size:44px;font-weight:600;margin:18px 0 4px}
-  .deadline{margin:0;background:#f9ebe1;border-radius:14px;padding:10px 14px;font-size:15px;color:#4a3b34}
-  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:999px;background:#a24d2e;color:#fff;text-decoration:none;font-weight:700;font-size:18px;margin-top:22px;border:0;cursor:pointer}
-  .btn:hover{filter:brightness(.95)}
-  .btn2{background:#f9ebe1;color:#8a4a30;min-height:48px;font-size:16px;font-weight:600;margin-top:12px}
-  .hint{font-size:14px;color:#5f4f48;text-align:center;margin:10px 0 0}
-  .qr{display:flex;gap:20px;align-items:center;margin-top:26px;padding-top:24px;border-top:1px solid #efe4da;flex-wrap:wrap}
-  #qrbox{width:168px;height:168px;flex:0 0 168px;background:#fff;padding:8px;border-radius:14px;border:1px solid #efe4da}
-  #qrbox svg{width:100%;height:100%;display:block}
-  .qr p{margin:0;flex:1 1 200px;font-size:15px;color:#5f4f48}
-  h2{font-family:Lora,Georgia,serif;font-weight:500;font-size:22px;margin:28px 0 12px}
-  .req{display:flex;flex-direction:column;gap:10px}
-  .row{display:flex;align-items:center;gap:12px;background:#f8f3ee;border-radius:14px;padding:10px 12px 10px 14px}
-  .row div{flex:1;min-width:0}
-  .row small{display:block;font-size:13px;color:#5f4f48}
-  .row span{display:block;font-weight:600;overflow-wrap:anywhere}
-  .copy{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #e2c9b9;background:#fff;color:#8a4a30;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
-  .copy.ok{background:#a24d2e;color:#fff;border-color:#a24d2e}
-  .note{margin:20px 0 0;font-size:15px;color:#4a3b34;background:#f9ebe1;border-radius:14px;padding:12px 14px}
-  .after{margin-top:24px;text-align:center;font-size:15px;color:#5f4f48}
-  .hidden{display:none!important}
-  a:focus-visible,button:focus-visible{outline:3px solid #a24d2e;outline-offset:3px}
+:root{--bg:#ffffff;--ink:#2d231f;--muted:#5f4f48;--text:#4a3b34;--accent:#a24d2e;--accentInk:#ffffff;--accentDark:#8a4a30;--soft1:#f6e7dc;--soft2:#f9ebe1;--soft3:#efe6d8;--soft4:#f8efe3;--line:#e2c9b9;--alt:#fbf7f3;--deco:#e9b8a0;--onAccentMuted:#f6dccf;--head:Lora, Georgia, serif;--body:Inter, system-ui, sans-serif;--hw:500;--ht:-.01em;--hs:1;--r:28px;--rs:14px;--rl:36px;--br:999px}
+*{box-sizing:border-box}body{margin:0;background:var(--alt);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}a{color:var(--accent)}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}header{display:flex;align-items:center;height:72px;font-weight:700;font-size:20px}
+header a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.card{background:#fff;border-radius:var(--r);padding:28px 24px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.label{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--accent)}
+h1{font-family:var(--head);font-weight:var(--hw);letter-spacing:var(--ht);font-size:calc(30px*var(--hs));line-height:1.15;margin:0 0 6px}
+.when{margin:0;color:var(--muted)}.amount{font-family:var(--head);font-size:44px;font-weight:600;margin:18px 0 4px}
+.deadline{margin:0;background:var(--soft2);border-radius:var(--rs);padding:10px 14px;font-size:15px;color:var(--text)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:var(--br);background:var(--accent);color:var(--accentInk);text-decoration:none;font-weight:700;font-size:18px;margin-top:22px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(.95)}.btn2{background:var(--soft2);color:var(--accentDark);min-height:48px;font-size:16px;font-weight:600;margin-top:12px}
+.hint{font-size:14px;color:var(--muted);text-align:center;margin:10px 0 0}
+.qr{display:flex;gap:20px;align-items:center;margin-top:26px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+#qrbox{width:168px;height:168px;flex:0 0 168px;background:#fff;padding:8px;border-radius:var(--rs);border:1px solid var(--line)}#qrbox svg{width:100%;height:100%;display:block}
+.qr p{margin:0;flex:1 1 200px;font-size:15px;color:var(--muted)}
+h2{font-family:var(--head);font-weight:var(--hw);font-size:calc(22px*var(--hs));margin:28px 0 12px}
+.req{display:flex;flex-direction:column;gap:10px}.row{display:flex;align-items:center;gap:12px;background:var(--alt);border-radius:var(--rs);padding:10px 12px 10px 14px}
+.row div{flex:1;min-width:0}.row small{display:block;font-size:13px;color:var(--muted)}.row span{display:block;font-weight:600;overflow-wrap:anywhere}
+.copy{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:var(--br);border:1px solid var(--line);background:#fff;color:var(--accentDark);font:600 14px var(--body);cursor:pointer}
+.copy.ok{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.note{margin:20px 0 0;font-size:15px;color:var(--text);background:var(--soft2);border-radius:var(--rs);padding:12px 14px}
+.after{margin-top:24px;text-align:center;font-size:15px;color:var(--muted)}.hidden{display:none!important}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
-<body>
+<body class="hero-offset cards-filled book-accent">
 <div class="wrap">
-  <header>
-    <a href="./">
-      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="#a24d2e" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="15" cy="15" r="5" fill="#e9b8a0"/></svg>
-      Ірина Ердик
-    </a>
-  </header>
-
+  <header><a href="./"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="#a24d2e" stroke-width="1.8" stroke-dasharray="3 4"/><circle cx="15" cy="15" r="5" fill="#e9b8a0"/></svg> Ірина Ердик</a></header>
   <main class="card">
     <p class="label">Оплата сесії</p>
     <h1 id="svc">Консультація</h1>
     <p class="when" id="when"></p>
     <p class="amount" id="amount"></p>
     <p class="deadline hidden" id="deadline"></p>
-
     <a class="btn" id="bankBtn" href="#">Оплатити в застосунку банку</a>
     <p class="hint">Відкриється ваш банк (Приват24, monobank та інші) з уже заповненим платежем — залишиться лише підтвердити.</p>
-
-    <div class="qr" id="qrWrap">
-      <div id="qrbox" role="img" aria-label="QR-код для оплати"></div>
-      <p>Платите з іншого пристрою? Відскануйте QR-код камерою телефона або в застосунку банку.</p>
-    </div>
-
+    <div class="qr" id="qrWrap"><div id="qrbox" role="img" aria-label="QR-код для оплати"></div><p>Платите з іншого пристрою? Відскануйте QR-код камерою телефона або в застосунку банку.</p></div>
     <h2>Реквізити</h2>
     <div class="req" id="req"></div>
-
     <p class="note" id="note"></p>
-
     <a class="btn btn2" id="backBtn" href="#">Повернутися в бот</a>
     <p class="after" id="after"></p>
   </main>
 </div>
-
 <script src="js/qrcode.js"></script>
 <script>
-  // ====== РЕКВІЗИТИ (заповнити так само, як у Config.gs бота) ======
+  // Згенеровано конструктором сайту. Реквізити — так само, як у Config.gs бота.
   var PAY = {
-    recipient: 'ФОП Ердик Ірина Володимирівна',
-    iban: 'UA253052990000026006024925931',
-    taxId: '2906313880',
-    purpose: 'Оплата за консультаційні послуги, запис {id}',
-    bot: 'erdyk_therapy_bot',
-    autoCheck: true   // true, якщо в боті підключено автоперевірку оплат (PRIVAT_TOKEN)
-  };
-  var SERVICES = { ind: 'Індивідуальна терапія', couple: 'Парна терапія', sup: 'Індивідуальна супервізія' };
-  // ================================================================
-
+  "recipient": "ФОП Ердик Ірина Володимирівна",
+  "iban": "UA253052990000026006024925931",
+  "taxId": "2906313880",
+  "purpose": "Оплата за консультаційні послуги, запис {id}",
+  "bot": "erdyk_therapy_bot",
+  "autoCheck": true
+};
+  var SERVICES = {"ind":"Індивідуальна терапія","couple":"Парна терапія","sup":"Індивідуальна супервізія"};
   var WD = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
   var MON = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
   var q = new URLSearchParams(location.search);
