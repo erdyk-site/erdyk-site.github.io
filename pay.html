@@ -150,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   });
 
   document.getElementById('note').textContent = id
-    ? 'Будь ласка, не змінюйте призначення платежу: за номером ' + id + ' бот впізнає вашу оплату.'
+    ? 'Будь ласка, не змінюйте призначення платежу: за номером ' + id + ' бот впізнає вашу оплату. Не повторюйте попередній платіж у застосунку банку — у ньому номер старого запису.'
     : 'Вкажіть у призначенні платежу номер вашого запису з бота.';
   document.getElementById('backBtn').href = 'https://t.me/' + PAY.bot;
   document.getElementById('after').textContent = PAY.autoCheck
