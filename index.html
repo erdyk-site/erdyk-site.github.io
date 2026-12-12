@@ -10,6 +10,8 @@
 <meta property="og:title" content="Ірина Ердик — гештальт-терапевтка">
 <meta property="og:description" content="Ближче до себе. Індивідуальна й парна терапія онлайн, групи в Одесі, супервізія.">
 <meta property="og:image" content="https://erdyk-site.github.io/img/og.jpg">
+<link rel="canonical" href="https://erdyk-site.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ірина Ердик","description":"Ірина Ердик, психологиня та акредитована гештальт-терапевтка НАГТУ. Індивідуальна й парна терапія онлайн, терапевтичні групи в Одесі, супервізія. Запис через Telegram.","url":"https://erdyk-site.github.io/","image":"https://erdyk-site.github.io/img/hero.jpg","telephone":"+380507449933","email":"irina7449933@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Одеса","addressCountry":"UA"},"areaServed":"Україна, онлайн","sameAs":["https://www.instagram.com/iryna_erdyk.psycholog/"],"founder":{"@type":"Person","name":"Ірина Ердик","jobTitle":"Гештальт-терапія · Одеса та онлайн"}}</script>
 <meta name="theme-color" content="#a24d2e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -115,17 +117,48 @@ header{height:72px;display:flex;align-items:center;justify-content:space-between
 .contact .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center}.contact .row a:not(.btn){font-weight:600;color:var(--ink)}
 .cards-outline .contact{background:transparent;border:1px solid var(--ink)}
 footer{margin:28px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
+/* вікно запису */
+#bk{border:0;padding:0;width:min(560px,100vw - 24px);max-height:min(92vh,760px);border-radius:var(--rl);background:var(--bg);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+#bk::backdrop{background:rgba(20,20,30,.45)}
+#bk[open]{display:flex;flex-direction:column}
+#bk-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--alt);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}
+#bk-body{padding:26px clamp(18px,4vw,32px) 28px;overflow-y:auto}
+.bk-h{display:flex;align-items:center;gap:10px;margin:0 44px 14px 0}.bk-h h3{margin:0;font-family:var(--head);font-size:24px;color:var(--ink);font-weight:var(--hw)}
+.bk-back{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.bk-sub{margin:-6px 0 16px;color:var(--muted)}
+.bk-opt{display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.bk-opt:hover{border-color:var(--accent)}.bk-opt strong{display:block;font-size:17px}.bk-opt span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bk-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.bk-chip{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.bk-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:10px}
+.bk-time{padding:12px 0;border-radius:var(--rs);border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:16px;color:var(--ink);cursor:pointer}
+.bk-time:hover{border-color:var(--accent);color:var(--accent)}
+.bk-load{color:var(--muted)}.bk-load a{color:var(--accent);font-weight:600}
+.bk-sum{padding:14px 16px;border-radius:var(--r);background:var(--soft1);margin-bottom:18px}.bk-sum strong{display:block;color:var(--ink)}.bk-sum span{color:var(--text)}
+#bk .btn{display:flex;align-items:center;justify-content:center;width:100%;text-align:center;box-sizing:border-box}
+.bk-plus{margin:14px 0 18px;padding:0;list-style:none;font-size:15px;color:var(--text)}
+.bk-plus li{padding-left:24px;position:relative;margin:6px 0}.bk-plus li:before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:700}
+.bk-alt{width:100%;padding:12px;border:1px dashed var(--line);border-radius:var(--r);background:transparent;font:inherit;color:var(--ink);cursor:pointer}
+.bk-form label{display:block;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--ink)}.bk-form small{font-weight:400;color:var(--muted)}
+.bk-form input,.bk-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--rs);font:inherit;font-weight:400;background:#fff;color:var(--ink)}
+.bk-form input:focus,.bk-form textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.bk-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px}
+.bk-err{min-height:1.2em;margin:4px 0 10px;color:#b3261e;font-size:14px}
+.bk-fine{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.hero-sharp #bk,.cards-outline #bk{border-radius:0}
+
 </style>
 </head>
 <body class="hero-offset cards-filled book-accent" data-theme="terracotta">
-<header class="w"><a class="logo" href="#top"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="#a24d2e" stroke-width="1.8" stroke-dasharray="3 4"/><circle cx="15" cy="15" r="5" fill="#e9b8a0"/></svg>Ірина Ердик</a><a class="btn sm" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener">Записатися</a></header>
-<section id="top" class="w hero"><div class="hero-text"><div class="badge"><img width="80" height="80" src="img/avatar.jpg" alt=""><span><strong>Ірина Ердик</strong> · Гештальт-терапія · Одеса та онлайн</span></div><h1>Ближче до себе</h1><p class="intro">Я Ірина Ердик, психологиня та акредитована гештальт-терапевтка НАГТУ. Працюю з темами стосунків, тривоги й життєвих змін. На сесії можна говорити про те, що важко сказати вголос, і разом розбиратися, що з вами відбувається.</p><div class="ctas"><a class="btn" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener">Домовитися про зустріч</a><a class="btn btn2" href="#about">Познайомитися зі мною</a></div><div class="chips"><span class="chip">✓ понад 14 років у професії</span><span class="chip">✓ акредитація НАГТУ</span><span class="chip">✓ онлайн та очно в Одесі</span></div></div><div class="photo"><img fetchpriority="high" width="1000" height="1250" src="img/hero.jpg" alt="Ірина Ердик"></div></section>
-<section id="services" class="w sec"><h2>Формати роботи</h2><p class="lead">Індивідуальні й парні сесії — онлайн у Google Meet, групи — очно в Одесі.</p><div class="grid"><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Індивідуальна терапія</h3><p class="meta">50 хвилин · онлайн</p><p class="price"><span data-price="ind">2000</span> грн</p><p class="txt">Коли у стосунках повторюється болісний сценарій, тривога забирає сили або хочеться краще зрозуміти власні бажання.</p><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=ind" target="_blank" rel="noopener">Запитати про зустріч →</a></article><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5a3 3 0 1 1 0 6a3 3 0 1 1 0-6M16 5a3 3 0 1 1 0 6a3 3 0 1 1 0-6M2 20c0-3.5 3-5 6-5s6 1.5 6 5M14 15.5c.8-.3 1.6-.5 2-.5 3 0 6 1.5 6 5"/></svg></div><h3>Парна терапія</h3><p class="meta">90 хвилин · онлайн</p><p class="price"><span data-price="couple">2000</span> грн</p><p class="txt">Для пар, яким важко почути одне одного, які переживають кризу або хочуть зрозуміти, що сталося з близькістю.</p><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=couple" target="_blank" rel="noopener">Запитати про парну терапію →</a></article><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M5 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M19 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M12 15.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5"/></svg></div><h3>Терапевтичні групи</h3><p class="meta">очно · Одеса</p><p class="price"><span data-price="group">1500</span> грн</p><p class="pnote">за зустріч у групі «Мені можна»</p><p class="txt">Можна помітити, як ви почуваєтеся поруч з іншими, як просите про підтримку та що допомагає залишатися собою у стосунках.</p><a class="lnk" href="#groups">Переглянути групи →</a></article><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4zM8 9h8M8 12h5"/></svg></div><h3>Супервізія</h3><p class="meta">50 хвилин · для колег</p><p class="price"><span data-price="sup">1500</span> грн</p><p class="pnote">індивідуальна супервізія</p><p class="txt">Індивідуальна супервізія та супервізійна група для колег, які хочуть розібрати складний момент у роботі з клієнтом або знайти більше опори у власній практиці.</p><a class="lnk" href="#supervision">Про супервізію →</a></article></div></section>
-<section id="book" class="w sec"><div class="book"><div style="flex:1 1 360px;min-width:0"><p class="eb">це просто</p><h2>Запис займає хвилину</h2><div style="margin-top:24px"><a class="btn" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener">Обрати час</a></div><p class="bnote">Перенести чи скасувати — не пізніше ніж за добу, оплата переходить на наступну зустріч</p></div><ol class="steps"><li><div class="dotcol"><span class="dot">1</span><span class="ln"></span></div><div class="sb"><p class="st">Оберіть формат і час</p><p class="sd">Щодня з 11:00 до 20:00, на 2 тижні вперед.</p></div></li><li><div class="dotcol"><span class="dot">2</span><span class="ln"></span></div><div class="sb"><p class="st">Підтвердіть запис у Telegram</p><p class="sd">Бот покаже вартість і до якого часу оплатити — не пізніше ніж за добу до зустрічі. Без оплати час звільняється.</p></div></li><li><div class="dotcol"><span class="dot">3</span><span class="ln"></span></div><div class="sb"><p class="st">Зустрінемося в Google Meet</p><p class="sd">Посилання прийде в календарне запрошення та в бот.</p></div></li></ol></div></section>
+<header class="w"><a class="logo" href="#top"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="#a24d2e" stroke-width="1.8" stroke-dasharray="3 4"/><circle cx="15" cy="15" r="5" fill="#e9b8a0"/></svg>Ірина Ердик</a><a class="btn sm" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener" data-book="book">Записатися</a></header>
+<section id="top" class="w hero"><div class="hero-text"><div class="badge"><img width="80" height="80" src="img/avatar.jpg" alt=""><span><strong>Ірина Ердик</strong> · Гештальт-терапія · Одеса та онлайн</span></div><h1>Ближче до себе</h1><p class="intro">Я Ірина Ердик, психологиня та акредитована гештальт-терапевтка НАГТУ. Працюю з темами стосунків, тривоги й життєвих змін. На сесії можна говорити про те, що важко сказати вголос, і разом розбиратися, що з вами відбувається.</p><div class="ctas"><a class="btn" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener" data-book="book">Домовитися про зустріч</a><a class="btn btn2" href="#about">Познайомитися зі мною</a></div><div class="chips"><span class="chip">✓ понад 14 років у професії</span><span class="chip">✓ акредитація НАГТУ</span><span class="chip">✓ онлайн та очно в Одесі</span></div></div><div class="photo"><img fetchpriority="high" width="1000" height="1250" src="img/hero.jpg" alt="Ірина Ердик"></div></section>
+<section id="services" class="w sec"><h2>Формати роботи</h2><p class="lead">Індивідуальні й парні сесії — онлайн у Google Meet, групи — очно в Одесі.</p><div class="grid"><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Індивідуальна терапія</h3><p class="meta">50 хвилин · онлайн</p><p class="price"><span data-price="ind">2000</span> грн</p><p class="txt">Коли у стосунках повторюється болісний сценарій, тривога забирає сили або хочеться краще зрозуміти власні бажання.</p><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=ind" target="_blank" rel="noopener" data-book="ind">Запитати про зустріч →</a></article><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5a3 3 0 1 1 0 6a3 3 0 1 1 0-6M16 5a3 3 0 1 1 0 6a3 3 0 1 1 0-6M2 20c0-3.5 3-5 6-5s6 1.5 6 5M14 15.5c.8-.3 1.6-.5 2-.5 3 0 6 1.5 6 5"/></svg></div><h3>Парна терапія</h3><p class="meta">90 хвилин · онлайн</p><p class="price"><span data-price="couple">2000</span> грн</p><p class="txt">Для пар, яким важко почути одне одного, які переживають кризу або хочуть зрозуміти, що сталося з близькістю.</p><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=couple" target="_blank" rel="noopener" data-book="couple">Запитати про парну терапію →</a></article><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M5 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M19 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M12 15.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5"/></svg></div><h3>Терапевтичні групи</h3><p class="meta">очно · Одеса</p><p class="price"><span data-price="group">1500</span> грн</p><p class="pnote">за зустріч у групі «Мені можна»</p><p class="txt">Можна помітити, як ви почуваєтеся поруч з іншими, як просите про підтримку та що допомагає залишатися собою у стосунках.</p><a class="lnk" href="#groups">Переглянути групи →</a></article><article class="card"><div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4zM8 9h8M8 12h5"/></svg></div><h3>Супервізія</h3><p class="meta">50 хвилин · для колег</p><p class="price"><span data-price="sup">1500</span> грн</p><p class="pnote">індивідуальна супервізія</p><p class="txt">Індивідуальна супервізія та супервізійна група для колег, які хочуть розібрати складний момент у роботі з клієнтом або знайти більше опори у власній практиці.</p><a class="lnk" href="#supervision">Про супервізію →</a></article></div></section>
+<section id="book" class="w sec"><div class="book"><div style="flex:1 1 360px;min-width:0"><p class="eb">це просто</p><h2>Запис займає хвилину</h2><div style="margin-top:24px"><a class="btn" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener" data-book="book">Обрати час</a></div><p class="bnote">Перенести чи скасувати — не пізніше ніж за добу, оплата переходить на наступну зустріч</p></div><ol class="steps"><li><div class="dotcol"><span class="dot">1</span><span class="ln"></span></div><div class="sb"><p class="st">Оберіть формат і час</p><p class="sd">Щодня з 11:00 до 20:00, на 2 тижні вперед.</p></div></li><li><div class="dotcol"><span class="dot">2</span><span class="ln"></span></div><div class="sb"><p class="st">Підтвердіть запис — у Telegram або на e-mail</p><p class="sd">Покажемо вартість і до якого часу оплатити — не пізніше ніж за добу до зустрічі. У Telegram-боті ще й нагадування та перенесення в один дотик.</p></div></li><li><div class="dotcol"><span class="dot">3</span><span class="ln"></span></div><div class="sb"><p class="st">Зустрінемося в Google Meet</p><p class="sd">Посилання прийде в календарне запрошення та в бот або на пошту.</p></div></li></ol></div></section>
 <section id="about" class="w about"><div class="about-side"><p class="eb">про мене</p><h2>Як я працюю</h2><img loading="lazy" src="img/about.jpg" alt="Ірина Ердик у кабінеті"></div><div class="about-text"><p>У терапії мені важливо, щоб ви могли говорити своїми словами. Можна мовчати, повертатися до того самого питання й казати мені, що ви зі мною не згодні. Про це теж можна говорити прямо.</p><p>Я понад 14 років у професії. Працюю в гештальт-підході, веду індивідуальні й парні сесії та групи. Акредитована гештальт-терапевтка НАГТУ, супервізорка в навчанні.</p><a class="" href="https://gestalt.org.ua/author/irina7449933-gmail-com/" target="_blank" rel="noopener">Мій профіль у НАГТУ</a></div></section>
 <section id="docs" class="sec alt"><div class="w"><div class="docs-head"><h2>Дипломи та сертифікати</h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Попередні">←</button><button type="button" data-dir="1" aria-label="Наступні">→</button></div></div><div class="docs"><figure class="doc"><a href="img/docs/doc1.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc1-thumb.jpg" alt="Диплом психолога"></div><figcaption><strong>Диплом психолога</strong><span>2008</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc2.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc2-thumb.jpg" alt="Акредитована гештальт-терапевтка НАГТУ"></div><figcaption><strong>Акредитована гештальт-терапевтка НАГТУ</strong><span>2023, дійсний до 2028</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc3.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc3-thumb.jpg" alt="«Теорія і практика гештальт-терапії»"></div><figcaption><strong>«Теорія і практика гештальт-терапії»</strong><span>2017–2022, Одеса</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc4.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc4-thumb.jpg" alt="«Психологічна діагностика в гештальт-підході»"></div><figcaption><strong>«Психологічна діагностика в гештальт-підході»</strong><span>2022–2023, Одеса · 210 год</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc5.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc5-thumb.jpg" alt="Конференція «Гештальт-дебюти. Формування приватної практики онлайн»"></div><figcaption><strong>Конференція «Гештальт-дебюти. Формування приватної практики онлайн»</strong><span>2026, онлайн · з доповіддю</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc6.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc6-thumb.jpg" alt="Інтенсив «Одеський міський інтенсив»"></div><figcaption><strong>Інтенсив «Одеський міський інтенсив»</strong><span>2023, Одеса</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc7.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc7-thumb.jpg" alt="Спеціалізація «Теорії розвитку в гештальт-підході: вікові кризи»"></div><figcaption><strong>Спеціалізація «Теорії розвитку в гештальт-підході: вікові кризи»</strong><span>2020–2022, Одеса · 180 год</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc8.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc8-thumb.jpg" alt="Спецкурс «Психіатрія для психологів»"></div><figcaption><strong>Спецкурс «Психіатрія для психологів»</strong><span>2021, Одеса · 32 год</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc9.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc9-thumb.jpg" alt="Інтенсив «Одіссея гештальту»"></div><figcaption><strong>Інтенсив «Одіссея гештальту»</strong><span>2021, Кароліно-Бугаз</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc10.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc10-thumb.jpg" alt="Інтенсив «Одіссея гештальту»"></div><figcaption><strong>Інтенсив «Одіссея гештальту»</strong><span>2020, Кароліно-Бугаз</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc11.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc11-thumb.jpg" alt="«Основи гештальт-терапії», 1 ступінь"></div><figcaption><strong>«Основи гештальт-терапії», 1 ступінь</strong><span>2017–2018 · 180 год</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc12.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc12-thumb.jpg" alt="«Школа дитячої психотерапії»"></div><figcaption><strong>«Школа дитячої психотерапії»</strong><span>2018, Одеса · 40 год</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc13.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc13-thumb.jpg" alt="«Юнгіанська пісочна терапія. Казкотерапія»"></div><figcaption><strong>«Юнгіанська пісочна терапія. Казкотерапія»</strong><span>2018 · 120 год</span></figcaption></a></figure><figure class="doc"><a href="img/docs/doc14.jpg" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/docs/doc14-thumb.jpg" alt="Майстер-клас «СДУГ. Психокорекційна робота з дітьми з гіперактивністю»"></div><figcaption><strong>Майстер-клас «СДУГ. Психокорекційна робота з дітьми з гіперактивністю»</strong><span>2018 · 8 год</span></figcaption></a></figure></div></div></section>
 <section id="groups" class="w sec"><div class="feature"><p class="eb">анонс · очна терапевтична група в Одесі</p><h2>«Мені можна»</h2><p>Про бажання, задоволення та смак до життя. Разом з Ольгою Іваненко запрошуємо дослідити, що ви відкладаєте на потім, чого хочеться зараз і як дати цьому місце у своєму житті.</p><p class="det">Очно в Одесі · по суботах раз на два тижні, 11:00–14:00 · <span data-price="group">1500</span> грн за зустріч. Дату старту повідомимо згодом.</p><a class="btn sm" href="https://t.me/erdyk_therapy_bot?start=group_mm" target="_blank" rel="noopener">Запитати про участь</a></div><article class="outline"><div><p class="eb">очно · Одеса · вівторки, 12:00–15:00 · з вересня</p><h3 style="margin:0 0 6px">Терапевтична група</h3><p>Очні зустрічі для тих, хто хоче краще зрозуміти себе у стосунках з іншими.</p></div><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=group_odesa" target="_blank" rel="noopener">Запитати про наступний набір →</a></article></section><section id="supervision" class="w sec"><p class="eb">для колег</p><h2 style="margin-bottom:28px">Супервізія</h2><div class="pair"><article><h3>Індивідуальна супервізія</h3><p>На зустрічі сам на сам можна розібрати конкретну сесію, поговорити про свої реакції поруч із клієнтом або дослідити момент, у якому робота застопорилася. Разом подивимося, що відбувається в контакті й на що можна спертися на наступній зустрічі.</p><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=sup" target="_blank" rel="noopener">Записатися на індивідуальну супервізію →</a></article><article><h3>Супервізійна група</h3><p>У групі <strong>«Між “знаю” і “роблю”»</strong> працюємо з питаннями, які постають на початку практики: як провести першу сесію, домовитися про рамки роботи і що робити, коли робота заходить у глухий кут.</p><a class="lnk" href="https://t.me/erdyk_therapy_bot?start=supgroup" target="_blank" rel="noopener">Запитати про супервізію →</a></article></div></section>
-<section id="contacts" class="w" style="padding-bottom:0"><div class="contact"><p class="eb">Одеса · онлайн</p><h2>Домовитися про зустріч</h2><p class="lead">Напишіть, який формат вас цікавить. Я відповім щодо вільного часу, вартості й того, як організувати першу зустріч.</p><div class="row"><a class="btn" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener">Обрати час онлайн</a><a href="mailto:irina7449933@gmail.com?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B7%D1%83%D1%81%D1%82%D1%80%D1%96%D1%87">Написати на email</a><a href="tel:+380507449933">+38 050 744 99 33</a><a href="https://www.instagram.com/iryna_erdyk.psycholog/" target="_blank" rel="noopener">Instagram</a></div></div><footer>Ірина Ердик · Психологиня, гештальт-терапевтка</footer></section>
+<section id="contacts" class="w" style="padding-bottom:0"><div class="contact"><p class="eb">Одеса · онлайн</p><h2>Домовитися про зустріч</h2><p class="lead">Напишіть, який формат вас цікавить. Я відповім щодо вільного часу, вартості й того, як організувати першу зустріч.</p><div class="row"><a class="btn" href="https://t.me/erdyk_therapy_bot?start=book" target="_blank" rel="noopener" data-book="book">Обрати час онлайн</a><a href="mailto:irina7449933@gmail.com?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B7%D1%83%D1%81%D1%82%D1%80%D1%96%D1%87">Написати на email</a><a href="tel:+380507449933">+38 050 744 99 33</a><a href="https://www.instagram.com/iryna_erdyk.psycholog/" target="_blank" rel="noopener">Instagram</a></div></div><footer>Ірина Ердик · Психологиня, гештальт-терапевтка</footer></section>
 <script>
 /* Стрілки для каруселі дипломів (на телефоні — свайп) */
 (function(){var g=document.querySelector("#docs .docs");if(!g)return;var bs=document.querySelectorAll("#docs .arrows button");function step(){var c=g.querySelector(".doc");return c?c.getBoundingClientRect().width+22:300}function upd(){if(!bs.length)return;bs[0].disabled=g.scrollLeft<5;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-5;var hide=g.scrollWidth<=g.clientWidth+5;bs[0].parentNode.style.visibility=hide?"hidden":""}bs.forEach(function(b){b.addEventListener("click",function(){g.scrollBy({left:step()*Number(b.dataset.dir)*2,behavior:"smooth"})})});g.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);window.__docsUpd=upd;setTimeout(upd,50)})();
@@ -133,6 +166,124 @@ footer{margin:28px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
 <script>
 /* Актуальні ціни з бота (психолог змінює їх у кабінеті). Якщо бот недоступний — лишаються ціни, вписані вище. */
 (function(){var U="https://script.google.com/macros/s/AKfycbyEM2m5M-oKsPhebA3zDbI6TTAx4rzgLEncGvu_Viut4ZxHt4mWEhTbpPrNSESW11uzcw/exec?prices=1";if(!U||U.indexOf("WEBAPP_URL")===0)return;fetch(U).then(function(r){return r.json()}).then(function(p){document.querySelectorAll("[data-price]").forEach(function(el){var v=Number(p[el.getAttribute("data-price")]);if(v>0)el.textContent=v.toLocaleString("uk-UA")});var g=document.querySelector("#docs .docs");if(!g||!p.docs||!p.docs.length)return;p.docs.forEach(function(d){var f=document.createElement("figure");f.className="doc";var a=document.createElement("a");a.href=d.img;a.target="_blank";a.rel="noopener";var t=document.createElement("div");t.className="th";var i=document.createElement("img");i.loading="lazy";i.src=d.thumb;i.alt=d.title;t.appendChild(i);var c=document.createElement("figcaption");var s=document.createElement("strong");s.textContent=d.title;c.appendChild(s);if(d.sub){var u=document.createElement("span");u.textContent=d.sub;c.appendChild(u)}a.appendChild(t);a.appendChild(c);f.appendChild(a);g.appendChild(f)});document.getElementById("docs").hidden=false;if(window.__docsUpd)window.__docsUpd()}).catch(function(){})})();
+</script>
+<dialog id="bk" aria-label="Запис на зустріч"><button id="bk-x" type="button" aria-label="Закрити">×</button><div id="bk-body"></div></dialog>
+<script>window.__BOOK_API="https://script.google.com/macros/s/AKfycbyEM2m5M-oKsPhebA3zDbI6TTAx4rzgLEncGvu_Viut4ZxHt4mWEhTbpPrNSESW11uzcw/exec";window.__BOOK_BOT="erdyk_therapy_bot";window.__BOOK_SVC=[{"k":"ind","title":"Індивідуальна терапія","meta":"50 хвилин · онлайн"},{"k":"couple","title":"Парна терапія","meta":"90 хвилин · онлайн"}];
+/* Запис на сайті: послуга → день і час → підтвердження в Telegram або на e-mail */
+(function () {
+  var API = window.__BOOK_API, SVC = window.__BOOK_SVC || [], BOT = window.__BOOK_BOT, NAME = window.__BOOK_NAME || '';
+  if (!API || API.indexOf('WEBAPP_URL') === 0 || !SVC.length) return;
+  var dlg = document.getElementById('bk'), body = document.getElementById('bk-body');
+  var S = { svc: null, data: null, day: 0, k: null };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function open(start) {
+    S = { svc: null, data: null, day: 0, k: null };
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+    var one = SVC.filter(function (s) { return s.k === start; })[0];
+    if (one) pick(one); else services();
+  }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); document.documentElement.style.overflow = ''; }
+  dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  document.getElementById('bk-x').addEventListener('click', close);
+  function screen(title, back) {
+    body.innerHTML = '';
+    var h = el('div', 'bk-h');
+    if (back) { var b = el('button', 'bk-back', '←'); b.type = 'button'; b.setAttribute('aria-label', 'Назад'); b.onclick = back; h.appendChild(b); }
+    h.appendChild(el('h3', '', title));
+    body.appendChild(h);
+    return body;
+  }
+  function services() {
+    var b = screen('Оберіть формат');
+    SVC.forEach(function (s) {
+      var o = el('button', 'bk-opt', '<strong>' + esc(s.title) + '</strong><span>' + esc(s.meta || '') + '</span>');
+      o.type = 'button'; o.onclick = function () { pick(s); }; b.appendChild(o);
+    });
+  }
+  function pick(s) {
+    S.svc = s; S.k = null;
+    var b = screen(esc(s.title), SVC.length > 1 ? services : null);
+    b.appendChild(el('p', 'bk-load', 'Завантажуємо вільний час…'));
+    fetch(API + '?slots=' + encodeURIComponent(s.k)).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw 0; S.data = d; S.day = 0; if (d.bot) BOT = d.bot; days();
+    }).catch(function () {
+      b.querySelector('.bk-load').innerHTML = 'Не вдалося завантажити розклад. <a href="https://t.me/' + BOT + '?start=' + s.k + '">Записатися через Telegram</a>';
+    });
+  }
+  function days() {
+    var d = S.data, s = S.svc;
+    var b = screen(esc(s.title), SVC.length > 1 ? services : null);
+    b.appendChild(el('p', 'bk-sub', d.min + ' хв · ' + Number(d.price).toLocaleString('uk-UA') + ' грн'));
+    if (!d.days.length) { b.appendChild(el('p', 'bk-load', 'На найближчі два тижні вільного часу немає. <a href="https://t.me/' + BOT + '?start=question">Напишіть мені</a> — підкажу, що можна зробити.')); return; }
+    var row = el('div', 'bk-days');
+    d.days.forEach(function (x, i) {
+      var c = el('button', 'bk-chip' + (i === S.day ? ' on' : ''), esc(x.label)); c.type = 'button';
+      c.onclick = function () { S.day = i; days(); }; row.appendChild(c);
+    });
+    b.appendChild(row);
+    var grid = el('div', 'bk-times');
+    d.days[S.day].times.forEach(function (t) {
+      var c = el('button', 'bk-time', t.t); c.type = 'button';
+      c.onclick = function () { S.k = t.k; S.when = d.days[S.day].label + ', ' + t.t; confirm(); }; grid.appendChild(c);
+    });
+    b.appendChild(grid);
+    setTimeout(function () { var on = row.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }, 0);
+  }
+  function summary() {
+    return '<div class="bk-sum"><strong>' + esc(S.svc.title) + '</strong><span>' + esc(S.when) + ' · ' + Number(S.data.price).toLocaleString('uk-UA') + ' грн</span></div>';
+  }
+  function confirm() {
+    var b = screen('Як підтвердити запис?', days);
+    b.insertAdjacentHTML('beforeend', summary() +
+      '<a class="btn bk-tg" href="https://t.me/' + BOT + '?start=s_' + S.svc.k + '_' + S.k + '" target="_blank" rel="noopener">Підтвердити в Telegram</a>' +
+      '<ul class="bk-plus"><li>підтвердження оплати за кілька хвилин</li><li>нагадування перед зустріччю</li>' +
+      '<li>перенести чи скасувати — в один дотик</li><li>посилання на Google Meet завжди під рукою</li></ul>' +
+      '<button type="button" class="bk-alt">Немає Telegram? Підтвердження на e-mail</button>');
+    b.querySelector('.bk-alt').onclick = mailForm;
+  }
+  function mailForm() {
+    var b = screen('Підтвердження на e-mail', confirm);
+    b.insertAdjacentHTML('beforeend', summary() +
+      '<form class="bk-form" novalidate>' +
+      '<label>Імʼя<input name="name" autocomplete="name" required maxlength="80"></label>' +
+      '<label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="120"></label>' +
+      '<label>Телефон <small>(необовʼязково)</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>' +
+      '<label>З чим звертаєтеся <small>(необовʼязково)</small><textarea name="note" rows="2" maxlength="500"></textarea></label>' +
+      '<input name="hp" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="bk-err" role="alert"></p><button class="btn" type="submit">Записатися</button>' +
+      '<p class="bk-fine">На пошту прийдуть реквізити для оплати, а після оплати — підтвердження з посиланням на зустріч.</p></form>');
+    var f = b.querySelector('form'), err = b.querySelector('.bk-err'), btn = f.querySelector('button');
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var v = { svc: S.svc.k, k: S.k, name: f.name.value, email: f.email.value, phone: f.phone.value, note: f.note.value, hp: f.hp.value };
+      if (v.name.trim().length < 2) { err.textContent = 'Вкажіть, будь ласка, імʼя.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) { err.textContent = 'Перевірте адресу e-mail.'; return; }
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Записуємо…';
+      fetch(API + '?web=1', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(v) })
+        .then(function (r) { return r.json(); }).then(function (r) {
+          if (r.ok) return done(r, v.email);
+          btn.disabled = false; btn.textContent = 'Записатися'; err.textContent = r.error || 'Не вдалося записатися.';
+          if (r.taken) setTimeout(function () { pick(S.svc); }, 1800);
+        }).catch(function () { btn.disabled = false; btn.textContent = 'Записатися'; err.textContent = 'Немає звʼязку. Спробуйте ще раз або запишіться через Telegram.'; });
+    };
+  }
+  function done(r, email) {
+    var b = screen('Запис створено');
+    b.insertAdjacentHTML('beforeend', summary() +
+      '<p>Реквізити для оплати надіслали на <b>' + esc(email) + '</b>' + (r.deadline ? '. Оплатіть, будь ласка, до <b>' + esc(r.deadline) + '</b> — інакше час звільниться.' : '.') + '</p>' +
+      (r.payUrl ? '<a class="btn" href="' + esc(r.payUrl) + '">Оплатити зараз</a>' : '') +
+      '<p class="bk-fine">Лист не прийшов? Перевірте «Спам» або «Промоакції». Перенести чи скасувати — відповідайте на лист.</p>');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-book]');
+    if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); open(a.getAttribute('data-book'));
+  });
+})();
+
 </script>
 </body>
 </html>
